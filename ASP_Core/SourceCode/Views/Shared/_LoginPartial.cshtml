@@ -1,0 +1,25 @@
+@using Microsoft.AspNetCore.Identity
+@using _31241027671_TranQuangKhai.Extension
+@inject SignInManager<IdentityUser> SignInManager
+
+<ul class="navbar-nav align-items-lg-center gap-lg-2">
+    <li class="nav-item">
+        <partial name="/Views/Movies/Summary.cshtml" model='Context.Session.Get<HoaDon>("HoaDon")' />
+    </li>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link account-link" asp-area="Identity" asp-page="/Account/Manage/Index">@User.Identity?.Name</a>
+        </li>
+        <li class="nav-item">
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link">Đăng xuất</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a></li>
+        <li class="nav-item"><a class="btn btn-primary nav-register" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a></li>
+    }
+</ul>

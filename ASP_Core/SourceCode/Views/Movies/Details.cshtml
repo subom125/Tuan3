@@ -1,0 +1,21 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="surface-panel row g-4 mx-0">
+    <div class="col-sm-5 col-lg-3 mt-0">
+        <div class="poster-frame detail-poster"><partial name="_MoviePoster" model="Model" /></div>
+    </div>
+    <div class="col-sm-7 col-lg-9 mt-sm-0">
+        <h1 class="section-title">@Model.Title</h1>
+        <p class="text-body-secondary">@Model.ReleaseDate.ToString("dd/MM/yyyy") · @(Model.GenreObj?.Name ?? Model.Genre) · ★ @Model.Rated/5</p>
+        <p class="detail-summary">@Model.Summary</p>
+        <p class="movie-price fs-4">@Model.Price.ToString("N0") ₫</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@Model.ID">Mua</a>
+            <a class="btn btn-outline-light" asp-action="Edit" asp-route-id="@Model.ID">Chỉnh sửa</a>
+            <a class="btn btn-outline-light" asp-action="Index">Về danh mục</a>
+        </div>
+    </div>
+</div>

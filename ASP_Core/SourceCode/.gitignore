@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+publish/
+publish-*/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+# Sensitive configuration
+appsettings.json
+appsettings.Production.json
+appsettings.Local.json
+.env
+.env.*
+
+# Temporary files
+*.zip
+*.log
+*.tmp
+~$*

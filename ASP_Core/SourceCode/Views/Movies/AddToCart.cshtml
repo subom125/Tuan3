@@ -1,0 +1,18 @@
+@model HoaDon
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<section class="purchase-page">
+    <h1 class="section-title">Giỏ hàng</h1>
+    <div class="surface-panel">
+        <partial name="_CartItems" model="Model" />
+        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+            <a class="btn btn-outline-light" asp-action="Index">Tiếp tục mua phim</a>
+            @if (Model.ChiTietHoaDons.Count > 0)
+            {
+                <a class="btn btn-primary" asp-action="Checkout">Thanh toán <span aria-hidden="true">→</span></a>
+            }
+        </div>
+    </div>
+</section>

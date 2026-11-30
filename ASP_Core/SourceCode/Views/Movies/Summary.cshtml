@@ -1,0 +1,5 @@
+@model HoaDon
+
+<a class="nav-link cart-link" asp-area="" asp-controller="Movies" asp-action="Checkout" asp-fragment="order-summary">
+    Giỏ hàng <span class="cart-count">@Model.ChiTietHoaDons.Sum(item => item.SoLuong)</span>
+</a>

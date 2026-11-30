@@ -1,0 +1,36 @@
+@model Movie
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@{
+    var title = Model.Title?.Trim() ?? "";
+    var path = Model.PicturePath?.Trim();
+    var fileName = path?.Replace('\\', '/').Split('/').Last();
+    var legacyMarvelPoster = fileName is "917a1a43f2644518a39596c342d6adb8.jpg" or "2e3f0099869f41be80d7fcba1c7eaf71.jpg" or "no-images.jpg";
+    var isMarvels = title.Contains("Biệt đội Marvel", StringComparison.OrdinalIgnoreCase)
+        || title.Contains("The Marvels", StringComparison.OrdinalIgnoreCase);
+
+    if (string.IsNullOrWhiteSpace(path)
+        || string.Equals(fileName, "no-image.jpg", StringComparison.OrdinalIgnoreCase)
+        || (legacyMarvelPoster && !isMarvels)
+        || (path.StartsWith("/images/", StringComparison.OrdinalIgnoreCase)
+            && !HostEnvironment.WebRootFileProvider.GetFileInfo(path.TrimStart('/')).Exists))
+    {
+        path = title switch
+        {
+            _ when isMarvels => "~/images/917a1a43f2644518a39596c342d6adb8.jpg",
+            _ when title.Contains("Doomsday", StringComparison.OrdinalIgnoreCase) => "~/images/doomsday.jpg",
+            _ when title.Contains("Lovely Runner", StringComparison.OrdinalIgnoreCase) => "~/images/lovelyrunner.jpg",
+            _ when title.Contains("Obsession", StringComparison.OrdinalIgnoreCase) => "~/images/obsession.jpg",
+            _ when title.Contains("Ramayana", StringComparison.OrdinalIgnoreCase) => "~/images/ramayana.jpg",
+            _ => null
+        };
+    }
+}
+
+@if (path is not null)
+{
+    <img class="movie-poster" src="@Url.Content(path)" width="200" height="300" loading="lazy" alt="" />
+}
+else
+{
+    <span class="movie-poster poster-placeholder" aria-hidden="true">Chưa có poster</span>
+}

@@ -1,0 +1,28 @@
+@model HoaDon
+
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+    <p class="text-body-secondary mb-0">Giỏ hàng của bạn đang trống.</p>
+}
+else
+{
+    <ul class="list-unstyled cart-items mb-0">
+        @foreach (var item in Model.ChiTietHoaDons)
+        {
+            var movie = item.MovieObj;
+            <li class="cart-item">
+                <partial name="_MoviePoster" model="movie" />
+                <div class="cart-item-description">
+                    <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.MaMovie">@movie.Title</a>
+                    <div class="small text-body-secondary">@item.SoLuong × @movie.Price.ToString("N0") ₫</div>
+                </div>
+                <div class="cart-item-total">
+                    <strong>@((item.SoLuong * movie.Price).ToString("N0")) ₫</strong>
+                    <a class="small" asp-controller="Movies" asp-action="RemoveFromCart" asp-route-maMovies="@item.MaMovie"
+                       aria-label="Xóa phim @movie.Title khỏi giỏ hàng">Xóa</a>
+                </div>
+            </li>
+        }
+    </ul>
+    <div class="order-total"><span>Tổng tiền</span><strong>@Model.TongTien.ToString("N0") ₫</strong></div>
+}

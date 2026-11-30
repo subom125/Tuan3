@@ -1,0 +1,23 @@
+.site-header {
+    background: #101012;
+    border-bottom: 1px solid var(--line);
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: #101012;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.75rem;
+    color: var(--bs-secondary-color);
+}
+
+.site-footer a:not(.brand) {
+    color: inherit;
+}

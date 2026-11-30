@@ -1,0 +1,75 @@
+@model IReadOnlyList<Movie>
+@{
+    var hasMultipleMovies = Model.Count > 1;
+}
+
+<section aria-labelledby="hero-title">
+    <h1 id="hero-title" class="visually-hidden">Phim gợi ý</h1>
+
+    @if (Model.Count == 0)
+    {
+        <div class="hero-empty">
+            <p class="h3 mb-2">Danh mục hiện chưa có phim</p>
+            <p class="text-body-secondary mb-0">Phim mới sẽ xuất hiện ở đây sau khi được thêm vào cửa hàng.</p>
+        </div>
+    }
+    else
+    {
+        <div id="featuredMovies" class="carousel slide carousel-fade hero-carousel"
+             data-bs-ride="@(hasMultipleMovies ? "carousel" : null)" data-bs-interval="5000" data-bs-pause="hover">
+            <div class="carousel-inner">
+                @for (var index = 0; index < Model.Count; index++)
+                {
+                    var movie = Model[index];
+                    var genre = movie.GenreObj?.Name ?? movie.Genre;
+
+                    <div class="carousel-item @(index == 0 ? "active" : "")">
+                        <div class="hero-slide">
+                            <div class="hero-backdrop" aria-hidden="true">
+                                <partial name="_MoviePoster" model="movie" />
+                            </div>
+                            <div class="hero-copy">
+                                <p class="hero-eyebrow">Phim mới thêm</p>
+                                <h2 class="hero-movie-title">@movie.Title</h2>
+                                <div class="hero-meta">
+                                    @if (!string.IsNullOrWhiteSpace(genre))
+                                    {
+                                        <span>@genre</span>
+                                    }
+                                    <span class="movie-rating" aria-label="Xếp hạng @movie.Rated trên 5">★ @movie.Rated.ToString("0.#")/5</span>
+                                    <strong class="movie-price">@movie.Price.ToString("N0") ₫</strong>
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(movie.Summary))
+                                {
+                                    <p class="hero-summary">@movie.Summary</p>
+                                }
+                                <a class="btn btn-primary btn-lg" asp-area="" asp-controller="Movies" asp-action="AddToCart"
+                                   asp-route-id="@movie.ID" aria-label="Mua phim @movie.Title">Mua phim</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (hasMultipleMovies)
+            {
+                <div class="hero-controls">
+                    <button class="hero-arrow" type="button" data-bs-target="#featuredMovies" data-bs-slide="prev" aria-label="Phim trước">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="carousel-indicators">
+                        @for (var index = 0; index < Model.Count; index++)
+                        {
+                            <button type="button" data-bs-target="#featuredMovies" data-bs-slide-to="@index"
+                                    class="@(index == 0 ? "active" : null)" aria-current="@(index == 0 ? "true" : null)"
+                                    aria-label="Xem phim @Model[index].Title"></button>
+                        }
+                    </div>
+                    <button class="hero-arrow" type="button" data-bs-target="#featuredMovies" data-bs-slide="next" aria-label="Phim tiếp theo">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</section>

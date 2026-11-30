@@ -1,0 +1,40 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Danh mục phim";
+}
+
+<partial name="_HeroCarousel" model="Model.OrderByDescending(movie => movie.ID).Take(5).ToArray()" />
+
+<section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+    <h2 id="catalog-title" class="section-title">Danh mục phim</h2>
+    @if (Model.Any())
+    {
+        <div class="movie-grid">
+            @foreach (var movie in Model)
+            {
+                <article class="movie-card">
+                    <a class="poster-frame" asp-action="Details" asp-route-id="@movie.ID" aria-label="Chi tiết phim @movie.Title">
+                        <partial name="_MoviePoster" model="movie" />
+                    </a>
+                    <div class="movie-card-body">
+                        <div class="movie-meta">
+                            <span>@movie.ReleaseDate.Year</span>
+                            <span class="genre-label" title="@(movie.GenreObj?.Name ?? movie.Genre)">@(movie.GenreObj?.Name ?? movie.Genre)</span>
+                            <span class="movie-rating" aria-label="Xếp hạng @movie.Rated trên 5">★ @movie.Rated.ToString("0.#")</span>
+                        </div>
+                        <h3 class="movie-title"><a asp-action="Details" asp-route-id="@movie.ID" title="@movie.Title">@movie.Title</a></h3>
+                        <p class="movie-summary">@movie.Summary</p>
+                        <div class="movie-card-actions">
+                            <span class="movie-price">@movie.Price.ToString("N0") ₫</span>
+                            <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@movie.ID" aria-label="Mua phim @movie.Title">Mua</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="surface-panel text-body-secondary">Danh mục hiện chưa có phim.</p>
+    }
+</section>
